@@ -40,6 +40,7 @@ const FEATURES = [
     title: "Fast Processing",
     desc: "Orders start right away day or night.",
     color: "#f97316",
+    tint: "#fff7ed",
   },
   {
     icon: (
@@ -49,7 +50,8 @@ const FEATURES = [
     ),
     title: "Low Rates",
     desc: "Good margins for resellers and bulk buyers.",
-    color: "#16a34a",
+    color: "#ea580c",
+    tint: "#ffedd5",
   },
   {
     icon: (
@@ -59,7 +61,8 @@ const FEATURES = [
     ),
     title: "Safe Accounts",
     desc: "No account passwords ever needed.",
-    color: "#4f46e5",
+    color: "#d97706",
+    tint: "#fef3c7",
   },
   {
     icon: (
@@ -69,23 +72,24 @@ const FEATURES = [
     ),
     title: "Easy Payments",
     desc: "M-Pesa, MTN MoMo, cards, crypto, and more.",
-    color: "#d97706",
+    color: "#f97316",
+    tint: "#fff7ed",
   },
 ];
 
 const CLAY_BOX = {
   background: "#ffffff",
   borderRadius: "24px",
-  border: "1px solid #f1f5f9",
+  border: "1px solid #ffedd5",
   boxShadow:
-    "10px 10px 24px rgba(148, 163, 184, 0.22), -8px -8px 20px rgba(255, 255, 255, 0.95), inset -3px -3px 8px rgba(148, 163, 184, 0.14), inset 3px 3px 8px rgba(255, 255, 255, 0.9)",
+    "10px 10px 24px rgba(249, 115, 22, 0.12), -8px -8px 20px rgba(255, 255, 255, 1), inset -3px -3px 8px rgba(251, 146, 60, 0.12), inset 3px 3px 8px rgba(255, 255, 255, 0.95)",
 };
 
 const CLAY_FIELD = {
-  background: "#f8fafc",
-  border: "1px solid #e2e8f0",
+  background: "#ffffff",
+  border: "1px solid #fed7aa",
   boxShadow:
-    "inset 4px 4px 9px rgba(148, 163, 184, 0.2), inset -4px -4px 9px rgba(255, 255, 255, 0.95)",
+    "inset 4px 4px 9px rgba(249, 115, 22, 0.12), inset -4px -4px 9px rgba(255, 255, 255, 1)",
 };
 
 export default function MainLogin() {
@@ -115,10 +119,10 @@ export default function MainLogin() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-white text-slate-900 flex">
-      <div className="w-full max-w-[1440px] mx-auto flex flex-col lg:flex-row min-h-screen">
+    <div className="min-h-screen w-full bg-white text-orange-950 flex">
+      <div className="w-full max-w-[1440px] mx-auto flex flex-col lg:flex-row min-h-screen bg-white">
 
-        <div className="hidden lg:flex flex-col justify-between w-[56%] px-14 xl:px-20 py-11 bg-white border-r border-slate-100">
+        <div className="hidden lg:flex flex-col justify-between w-[56%] px-14 xl:px-20 py-11 bg-white border-r border-orange-100">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div
@@ -131,13 +135,13 @@ export default function MainLogin() {
               >
                 M
               </div>
-              <span className="text-xl font-extrabold tracking-tight text-slate-900">
+              <span className="text-xl font-extrabold tracking-tight text-orange-950">
                 MarinePanel
               </span>
             </div>
 
             <span
-              className="text-xs font-bold px-3.5 py-1.5 rounded-full text-slate-700"
+              className="text-xs font-bold px-3.5 py-1.5 rounded-full text-orange-800"
               style={CLAY_BOX}
             >
               Reseller & Agency Portal
@@ -146,17 +150,17 @@ export default function MainLogin() {
 
           <div className="space-y-8 my-auto py-6">
             <div>
-              <h1 className="text-5xl xl:text-[52px] font-black text-slate-900 leading-[1.08] tracking-tight mb-4">
+              <h1 className="text-5xl xl:text-[52px] font-black text-orange-950 leading-[1.08] tracking-tight mb-4">
                 Run social orders from one{" "}
                 <span style={{ color: BRAND }}>clean workspace</span>.
               </h1>
-              <p className="text-slate-600 text-base leading-relaxed max-w-xl font-medium">
+              <p className="text-orange-900/75 text-base leading-relaxed max-w-xl font-medium">
                 Manage orders, check balances, connect APIs, and run child panels without clutter.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-4 max-w-2xl">
-              {FEATURES.map(({ icon, title, desc, color }) => (
+              {FEATURES.map(({ icon, title, desc, color, tint }) => (
                 <div
                   key={title}
                   className="p-5 flex items-start gap-3.5 transition-transform duration-150 hover:-translate-y-0.5"
@@ -164,13 +168,13 @@ export default function MainLogin() {
                 >
                   <div
                     className="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0"
-                    style={{ background: `${color}14`, color }}
+                    style={{ background: tint, color }}
                   >
                     {icon}
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-900">{title}</p>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">{desc}</p>
+                    <p className="text-sm font-bold text-orange-950">{title}</p>
+                    <p className="text-xs text-orange-900/70 mt-1 leading-relaxed">{desc}</p>
                   </div>
                 </div>
               ))}
@@ -179,23 +183,23 @@ export default function MainLogin() {
             <div className="grid grid-cols-4 gap-4 max-w-2xl">
               {STATS.map(({ value, label }) => (
                 <div key={label} className="px-4 py-4 text-center" style={CLAY_BOX}>
-                  <p className="text-xl font-black text-slate-900">{value}</p>
-                  <p className="text-[11px] font-semibold text-slate-500 mt-0.5">{label}</p>
+                  <p className="text-xl font-black text-orange-950">{value}</p>
+                  <p className="text-[11px] font-semibold text-orange-800/70 mt-0.5">{label}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-xs font-medium text-slate-400">
+          <div className="flex items-center justify-between text-xs font-medium text-orange-800/60">
             <span>© {new Date().getFullYear()} MarinePanel</span>
             <div className="flex items-center gap-5">
-              <Link to="/services" className="hover:text-slate-700 transition-colors">
+              <Link to="/services" className="hover:text-orange-600 transition-colors">
                 Services
               </Link>
-              <Link to="/api-docs" className="hover:text-slate-700 transition-colors">
+              <Link to="/api-docs" className="hover:text-orange-600 transition-colors">
                 API Docs
               </Link>
-              <Link to="/support" className="hover:text-slate-700 transition-colors">
+              <Link to="/support" className="hover:text-orange-600 transition-colors">
                 Support
               </Link>
             </div>
@@ -214,7 +218,7 @@ export default function MainLogin() {
             >
               M
             </div>
-            <span className="text-xl font-extrabold text-slate-900">MarinePanel</span>
+            <span className="text-xl font-extrabold text-orange-950">MarinePanel</span>
           </div>
 
           <div
@@ -222,23 +226,23 @@ export default function MainLogin() {
             style={{
               background: "#ffffff",
               borderRadius: "32px",
-              border: "1px solid #f1f5f9",
+              border: "1px solid #ffedd5",
               boxShadow:
-                "16px 16px 36px rgba(148, 163, 184, 0.26), -10px -10px 26px rgba(255, 255, 255, 1), inset -5px -5px 12px rgba(148, 163, 184, 0.14), inset 5px 5px 12px rgba(255, 255, 255, 0.95)",
+                "16px 16px 36px rgba(249, 115, 22, 0.14), -10px -10px 26px rgba(255, 255, 255, 1), inset -5px -5px 12px rgba(251, 146, 60, 0.12), inset 5px 5px 12px rgba(255, 255, 255, 0.95)",
             }}
           >
             <div className="mb-7">
-              <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+              <h2 className="text-3xl font-black text-orange-950 tracking-tight">
                 Sign in
               </h2>
-              <p className="text-slate-500 text-sm font-medium mt-1.5">
+              <p className="text-orange-900/70 text-sm font-medium mt-1.5">
                 Use your account email and password to continue.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-orange-900 mb-2 uppercase tracking-wider">
                   Email
                 </label>
                 <input
@@ -247,14 +251,12 @@ export default function MainLogin() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full px-4 py-3.5 rounded-2xl text-sm text-slate-900 placeholder-slate-400 outline-none transition-all font-medium"
+                  className="w-full px-4 py-3.5 rounded-2xl text-sm text-orange-950 placeholder-orange-300 outline-none transition-all font-medium"
                   style={CLAY_FIELD}
                   onFocus={(e) => {
-                    e.target.style.background = "#ffffff";
-                    e.target.style.boxShadow = `inset 2px 2px 6px rgba(148, 163, 184, 0.16), 0 0 0 3px ${BRAND}26`;
+                    e.target.style.boxShadow = `inset 2px 2px 6px rgba(249, 115, 22, 0.1), 0 0 0 3px ${BRAND}30`;
                   }}
                   onBlur={(e) => {
-                    e.target.style.background = CLAY_FIELD.background;
                     e.target.style.boxShadow = CLAY_FIELD.boxShadow;
                   }}
                 />
@@ -262,7 +264,7 @@ export default function MainLogin() {
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  <label className="text-xs font-bold text-orange-900 uppercase tracking-wider">
                     Password
                   </label>
                   <Link
@@ -281,14 +283,12 @@ export default function MainLogin() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="w-full px-4 py-3.5 pr-12 rounded-2xl text-sm text-slate-900 placeholder-slate-400 outline-none transition-all font-medium"
+                    className="w-full px-4 py-3.5 pr-12 rounded-2xl text-sm text-orange-950 placeholder-orange-300 outline-none transition-all font-medium"
                     style={CLAY_FIELD}
                     onFocus={(e) => {
-                      e.target.style.background = "#ffffff";
-                      e.target.style.boxShadow = `inset 2px 2px 6px rgba(148, 163, 184, 0.16), 0 0 0 3px ${BRAND}26`;
+                      e.target.style.boxShadow = `inset 2px 2px 6px rgba(249, 115, 22, 0.1), 0 0 0 3px ${BRAND}30`;
                     }}
                     onBlur={(e) => {
-                      e.target.style.background = CLAY_FIELD.background;
                       e.target.style.boxShadow = CLAY_FIELD.boxShadow;
                     }}
                   />
@@ -296,7 +296,7 @@ export default function MainLogin() {
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-orange-400 hover:text-orange-600 transition-colors"
                   >
                     {showPassword ? <IconEyeOff /> : <IconEye />}
                   </button>
@@ -318,12 +318,12 @@ export default function MainLogin() {
             </form>
 
             <div className="flex items-center gap-3 my-6">
-              <div className="flex-1 h-px bg-slate-200" />
-              <span className="text-xs text-slate-400 font-semibold">or</span>
-              <div className="flex-1 h-px bg-slate-200" />
+              <div className="flex-1 h-px bg-orange-100" />
+              <span className="text-xs text-orange-400 font-semibold">or</span>
+              <div className="flex-1 h-px bg-orange-100" />
             </div>
 
-            <p className="text-center text-sm text-slate-600 font-medium">
+            <p className="text-center text-sm text-orange-900/75 font-medium">
               Need an account?{" "}
               <Link to="/register" className="font-bold hover:underline" style={{ color: BRAND }}>
                 Register here
@@ -332,14 +332,14 @@ export default function MainLogin() {
           </div>
 
           <div className="mt-7 max-w-[440px] w-full text-center">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-orange-400 mb-3">
               Payment Methods
             </p>
             <div className="flex flex-wrap justify-center gap-2">
               {["M-Pesa", "MTN MoMo", "Airtel Money", "Crypto", "Visa / MC", "PayPal", "Stripe"].map((method) => (
                 <span
                   key={method}
-                  className="text-[11px] font-bold px-3.5 py-1.5 rounded-full text-slate-600"
+                  className="text-[11px] font-bold px-3.5 py-1.5 rounded-full text-orange-800"
                   style={CLAY_BOX}
                 >
                   {method}
