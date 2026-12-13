@@ -3,7 +3,6 @@ import { useAuth } from "../context/AuthContext";
 import { Navigate } from "react-router-dom";
 import Loader from "./Loader";
 
-
 export default function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
 
