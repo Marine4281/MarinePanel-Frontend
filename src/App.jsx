@@ -10,7 +10,7 @@ import { Toaster } from "react-hot-toast";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import { useEffect, useState } from "react";
 import { SupportProvider } from "./context/SupportContext";
-import { useSEO } from "./hooks/useSEO"; 
+import { useSEO } from "./hooks/useSEO";
 import { ResellerActivationFeedProvider } from "./context/ResellerActivationFeedContext";
 import { CurrencyProvider } from "./context/CurrencyContext";
 import { PaymentAlertsProvider } from "./context/PaymentAlertsContext";
@@ -27,6 +27,7 @@ import TermsPublic from "./pages/TermsPublic";
 import AddFunds              from "./pages/AddFunds";
 import PaymentSuccess        from "./pages/payment/PaymentSuccess";
 import ServicesPublic from "./pages/ServicesPublic";
+import Loader from "./components/Loader";
 
 // User pages
 import Home from "./pages/Home";
@@ -118,35 +119,12 @@ const client = new QueryClient();
    DOMAIN BOOT SCREEN
    Shown while detectDomainType() is in flight.
    Prevents ANY route from mounting — zero flicker possible.
-   Neutral dark background works for all domain types.
+   White clay loader, identical to the boot screen in
+   index.html so there is no colour flash between them.
 ====================================================== */
 const DomainBootScreen = () => (
-  <div
-    style={{
-      position: "fixed",
-      inset: 0,
-      background: "#0f172a",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      zIndex: 9999,
-    }}
-  >
-    <div
-      style={{
-        width: 40,
-        height: 40,
-        borderRadius: "50%",
-        border: "3px solid rgba(255,255,255,0.08)",
-        borderTopColor: "#f97316",
-        animation: "domainSpin 0.75s linear infinite",
-      }}
-    />
-    <style>{`
-      @keyframes domainSpin {
-        to { transform: rotate(360deg); }
-      }
-    `}</style>
+  <div style={{ position: "fixed", inset: 0, zIndex: 9999 }}>
+    <Loader label="Loading..." />
   </div>
 );
 
@@ -195,7 +173,7 @@ function useMaintenance(user) {
    reseller and child panel users.
 ====================================================== */
 function AppRoutes() {
-  useSEO(); // ← NEW: injects title, meta, OG, Twitter Card, favicon, schema.org
+  useSEO(); // injects title, meta, OG, Twitter Card, favicon, schema.org
   const authContext     = useAuthContext();
   const servicesContext = useCachedServices();
   const { domainResolved } = servicesContext;
@@ -276,7 +254,7 @@ function AppRoutes() {
         <Route path="/withdraw" element={<ProtectedRoute><TemplateRouter page="withdraw" defaultPage={<Withdraw />} /></ProtectedRoute>}/>
         <Route path="/services-public" element={<ServicesPublic />} />
 
-         
+
         {/* ================================================
             USER ROUTES
             Each route is wrapped with TemplateRouter so that
@@ -373,7 +351,7 @@ function AppRoutes() {
         <Route path="/end-user/dashboard"  element={<ProtectedRoute><EndUserDashboard /></ProtectedRoute>} />
         <Route path="/reseller/guides"     element={<ResellerGuides />} />
         <Route path="/reseller/pending" element={<ProtectedRoute><ResellerPending /></ProtectedRoute>} />
-         
+
         {/* ================================================
             CHILD PANEL ROUTES — unchanged
         ================================================ */}
@@ -398,7 +376,7 @@ function AppRoutes() {
         <Route path="/child-panel/logs" element={<CpAdminLogs />} />
         <Route path="/child-panel/support" element={<ChildPanelRoute><ChildPanelSupport /></ChildPanelRoute>} />
         <Route path="/child-panel/notifications" element={<ChildPanelRoute><ChildPanelNotifications /></ChildPanelRoute>} />
-         
+
         {/* ================================================
             ADMIN ROUTES
         ================================================ */}
@@ -423,11 +401,11 @@ function AppRoutes() {
         <Route path="/admin/payment-gateways"   element={<AdminRoute><AdminPaymentGateways /></AdminRoute>} />
         <Route path="/admin/support"            element={<AdminRoute><AdminSupportPage /></AdminRoute>} />
         <Route path="/admin/maintenance"        element={<AdminRoute><AdminMaintenance /></AdminRoute>} />
-         <Route path="/admin/seo" element={<AdminRoute><AdminSeoSettings /></AdminRoute>} />
-         <Route path="/admin/sync-monitor" element={<AdminRoute><AdminSyncMonitor /></AdminRoute>} />
-         <Route path="/admin/api" element={<AdminRoute><AdminApi /></AdminRoute>} />
-         <Route path="/admin/analytics" element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
-         
+        <Route path="/admin/seo"                element={<AdminRoute><AdminSeoSettings /></AdminRoute>} />
+        <Route path="/admin/sync-monitor"       element={<AdminRoute><AdminSyncMonitor /></AdminRoute>} />
+        <Route path="/admin/api"                element={<AdminRoute><AdminApi /></AdminRoute>} />
+        <Route path="/admin/analytics"          element={<AdminRoute><AdminAnalytics /></AdminRoute>} />
+
       </Routes>
     </>
   );
@@ -467,4 +445,4 @@ export default function App() {
       </AuthProvider>
     </QueryClientProvider>
   );
-           }
+                                                      }
