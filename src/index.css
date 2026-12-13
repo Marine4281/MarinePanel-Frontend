@@ -6,3 +6,60 @@
 html, body, #root {
   height: 100%;
 }
+.font-hand { font-family: "Patrick Hand", "Caveat", cursive; }
+.font-script { font-family: "Caveat", "Patrick Hand", cursive; }
+
+.clay-page { background: #f3f5f9; }
+
+.clay-card {
+  background: #ffffff;
+  border-radius: 36px;
+  box-shadow:
+    14px 14px 32px rgba(163, 177, 198, 0.35),
+    -12px -12px 28px #ffffff,
+    inset 6px 6px 12px rgba(255, 255, 255, 0.9),
+    inset -6px -6px 14px rgba(163, 177, 198, 0.16);
+}
+
+.clay-input {
+  background: #f6f8fc;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  color: #334155;
+  outline: none;
+  box-shadow:
+    inset 5px 5px 10px rgba(163, 177, 198, 0.35),
+    inset -5px -5px 10px #ffffff;
+  transition: border-color 0.2s, background 0.2s;
+}
+.clay-input::placeholder { color: #a8b3c4; }
+.clay-input:focus { border-color: #fdba74; background: #fffaf5; }
+
+.clay-btn {
+  background: #f97316;
+  color: #fff;
+  border-radius: 20px;
+  box-shadow:
+    8px 8px 18px rgba(249, 115, 22, 0.35),
+    -6px -6px 14px #ffffff,
+    inset 3px 3px 6px rgba(255, 255, 255, 0.45),
+    inset -4px -4px 8px rgba(194, 65, 12, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.clay-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.clay-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    4px 4px 10px rgba(249, 115, 22, 0.3),
+    -3px -3px 8px #ffffff,
+    inset 3px 3px 6px rgba(194, 65, 12, 0.3);
+}
+
+.clay-chip {
+  background: #fff;
+  border-radius: 999px;
+  color: #64748b;
+  box-shadow:
+    4px 4px 10px rgba(163, 177, 198, 0.3),
+    -4px -4px 8px #ffffff;
+}
