@@ -324,119 +324,150 @@ const Register = () => {
     );
   }
 
-  // ======================= MAIN PLATFORM REGISTER =======================
+    // ======================= MAIN PLATFORM REGISTER =======================
   const tc = branding.themeColor;
 
+  const phoneInputStyle = {
+    width: "100%",
+    height: "54px",
+    paddingLeft: "62px",
+    fontSize: "18px",
+    fontFamily: "inherit",
+    color: "#334155",
+    background: "#f6f8fc",
+    border: "2px solid transparent",
+    borderRadius: "18px",
+    boxShadow: "inset 5px 5px 10px rgba(163,177,198,0.35), inset -5px -5px 10px #fff",
+  };
+
+  const passwordField = (label, value, setValue, shown, setShown) => (
+    <div>
+      <label className="block text-lg text-slate-600 mb-1.5 ml-1">{label}</label>
+      <div className="relative">
+        <input
+          type={shown ? "text" : "password"}
+          placeholder="••••••••"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          required
+          className="clay-input w-full px-5 py-3.5 pr-16 text-lg"
+        />
+        <button
+          type="button"
+          onClick={() => setShown((s) => !s)}
+          className="absolute right-4 top-1/2 -translate-y-1/2 text-base text-slate-400 hover:text-slate-600"
+        >
+          {shown ? "Hide" : "Show"}
+        </button>
+      </div>
+    </div>
+  );
+
   return (
-    <div
-      className="min-h-screen flex items-center justify-center px-4 py-12"
-      style={{ background: "linear-gradient(135deg, #0a0a0f 0%, #0f172a 50%, #0a0a0f 100%)" }}
-    >
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-60 -left-40 w-[500px] h-[500px] rounded-full opacity-[0.06] blur-3xl" style={{ background: tc }} />
-        <div className="absolute -bottom-60 -right-40 w-[500px] h-[500px] rounded-full opacity-[0.04] blur-3xl" style={{ background: "#6366f1" }} />
+    <div className="clay-page font-hand min-h-screen flex flex-col items-center justify-center px-4 py-12">
+      {/* Brand */}
+      <div className="flex items-center gap-3 mb-8">
+        {branding.logo ? (
+          <img src={branding.logo} alt="logo" className="h-12 w-12 rounded-2xl object-contain" />
+        ) : (
+          <div
+            className="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-2xl font-script font-bold"
+            style={{
+              background: tc,
+              transform: "rotate(-6deg)",
+              boxShadow:
+                "6px 6px 14px rgba(249,115,22,0.35), -4px -4px 10px #fff, inset 2px 2px 5px rgba(255,255,255,0.45), inset -3px -3px 6px rgba(194,65,12,0.35)",
+            }}
+          >
+            {branding.brandName?.[0] ?? "M"}
+          </div>
+        )}
+        <span className="font-script text-3xl font-bold text-slate-700">{branding.brandName}</span>
       </div>
 
-      <div className="relative w-full max-w-[420px]">
-        <div className="flex items-center justify-center gap-3 mb-7">
-          {branding.logo ? (
-            <img src={branding.logo} alt="logo" className="h-9 w-9 rounded-xl object-contain" />
-          ) : (
-            <div className="h-9 w-9 rounded-xl flex items-center justify-center text-base font-black text-white"
-              style={{ background: `linear-gradient(135deg, ${tc}, ${tc}99)` }}>
-              {branding.brandName?.[0] ?? "M"}
-            </div>
-          )}
-          <span className="text-lg font-bold text-white">{branding.brandName}</span>
+      {/* Card */}
+      <div className="clay-card w-full max-w-[420px] p-8 sm:p-10">
+        <div className="text-center mb-7">
+          <h2 className="font-script text-5xl font-bold text-slate-700 mb-1">Create account</h2>
+          <svg viewBox="0 0 220 14" className="w-40 h-3 mx-auto" fill="none">
+            <path d="M3 9c20-8 38 6 58-1s36-6 56 0 38 5 58-2 28-2 42 1" stroke={tc} strokeWidth="3.5" strokeLinecap="round" />
+          </svg>
+          <p className="text-slate-500 text-lg mt-3">Join {branding.brandName}, it only takes a minute.</p>
         </div>
 
-        <div className="rounded-3xl p-8"
-          style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(32px)", WebkitBackdropFilter: "blur(32px)", border: "1px solid rgba(255,255,255,0.08)", boxShadow: `0 0 80px ${tc}14, 0 32px 64px rgba(0,0,0,0.5)` }}>
-          <div className="mb-6">
-            <h2 className="text-2xl font-bold text-white mb-1">Create account</h2>
-            <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>Join {branding.brandName} and start growing today</p>
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label className="block text-lg text-slate-600 mb-1.5 ml-1">Email</label>
+            <input
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="clay-input w-full px-5 py-3.5 text-lg"
+            />
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: "rgba(255,255,255,0.5)" }}>Email Address</label>
-              <input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required
-                className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
-                style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
-                onFocus={(e) => (e.target.style.borderColor = tc)}
-                onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")} />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: "rgba(255,255,255,0.5)" }}>Phone Number</label>
-              <PhoneInput country={phoneCountry} value={phone} enableSearch searchPlaceholder="Search country..."
-                disableCountryGuess={true} countryCodeEditable={false} preferredCountries={["ke", "us", "gb"]}
-                onChange={(value, data) => { setPhone(value); const iso2 = (data?.countryCode || "us").toLowerCase().trim(); setPhoneCountry(iso2); setCountry({ name: data?.name || "", code: iso2.toUpperCase() }); }}
-                containerClass="w-full" inputClass="!w-full !pl-14 !pr-3 !py-3 !rounded-xl !text-sm !outline-none"
-                buttonClass="!rounded-l-xl !px-2" dropdownClass="!rounded-xl !shadow-lg" />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: "rgba(255,255,255,0.5)" }}>Password</label>
-              <div className="relative">
-                <input type={showPassword ? "text" : "password"} placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required
-                  className="w-full px-4 py-3 pr-16 rounded-xl text-sm outline-none transition-all"
-                  style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
-                  onFocus={(e) => (e.target.style.borderColor = tc)}
-                  onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")} />
-                <button type="button" onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>
-                  {showPassword ? "Hide" : "Show"}
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: "rgba(255,255,255,0.5)" }}>Confirm Password</label>
-              <div className="relative">
-                <input type={showConfirm ? "text" : "password"} placeholder="••••••••" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required
-                  className="w-full px-4 py-3 pr-16 rounded-xl text-sm outline-none transition-all"
-                  style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "#e2e8f0" }}
-                  onFocus={(e) => (e.target.style.borderColor = tc)}
-                  onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")} />
-                <button type="button" onClick={() => setShowConfirm((s) => !s)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>
-                  {showConfirm ? "Hide" : "Show"}
-                </button>
-              </div>
-            </div>
-
-            <p className="text-xs text-center leading-relaxed" style={{ color: "rgba(255,255,255,0.3)" }}>
-              By registering you accept our{" "}
-              <Link to="/terms-public" target="_blank" rel="noopener noreferrer"
-                className="underline underline-offset-2 hover:opacity-100" style={{ color: tc, opacity: 0.8 }}>
-                Terms & Conditions
-              </Link>
-            </p>
-
-            <button type="submit" disabled={loading}
-              className="w-full py-3 rounded-xl text-sm font-bold transition-all hover:opacity-90 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ background: `linear-gradient(135deg, ${tc} 0%, ${tc}cc 100%)`, color: "#fff", boxShadow: `0 4px 24px ${tc}40` }}>
-              {loading ? "Creating account..." : "Create Account"}
-            </button>
-          </form>
-
-          <div className="flex items-center gap-3 my-5">
-            <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.07)" }} />
-            <span className="text-xs" style={{ color: "rgba(255,255,255,0.2)" }}>or</span>
-            <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.07)" }} />
+          <div>
+            <label className="block text-lg text-slate-600 mb-1.5 ml-1">Phone</label>
+            <PhoneInput
+              country={phoneCountry}
+              value={phone}
+              enableSearch
+              searchPlaceholder="Search country..."
+              disableCountryGuess={true}
+              countryCodeEditable={false}
+              preferredCountries={["ke", "us", "gb"]}
+              onChange={(value, data) => {
+                setPhone(value);
+                const iso2 = (data?.countryCode || "us").toLowerCase().trim();
+                setPhoneCountry(iso2);
+                setCountry({ name: data?.name || "", code: iso2.toUpperCase() });
+              }}
+              containerClass="w-full"
+              inputStyle={phoneInputStyle}
+              buttonStyle={{ border: "none", background: "transparent", borderRadius: "18px 0 0 18px", paddingLeft: "6px" }}
+              dropdownStyle={{ borderRadius: "18px", boxShadow: "8px 8px 24px rgba(163,177,198,0.4)" }}
+            />
           </div>
 
-          <p className="text-center text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>
-            Already have an account?{" "}
-            <Link to="/login" className="font-semibold hover:underline" style={{ color: tc }}>Sign in</Link>
+          {passwordField("Password", password, setPassword, showPassword, setShowPassword)}
+          {passwordField("Confirm password", confirmPassword, setConfirmPassword, showConfirm, setShowConfirm)}
+
+          <p className="text-base text-center text-slate-500 leading-snug">
+            By signing up you accept our{" "}
+            <Link to="/terms-public" target="_blank" rel="noopener noreferrer"
+              className="underline underline-offset-2" style={{ color: tc }}>
+              Terms & Conditions
+            </Link>
           </p>
-        </div>
 
-        <p className="text-center mt-6 text-xs" style={{ color: "rgba(255,255,255,0.15)" }}>
-          © {new Date().getFullYear()} {branding.brandName} · All rights reserved
+          <button
+            type="submit"
+            disabled={loading}
+            className="clay-btn w-full py-3.5 text-xl font-bold disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {loading ? (
+              <span className="flex items-center justify-center gap-2">
+                <ButtonSpinner /> Creating account...
+              </span>
+            ) : (
+              "Create account"
+            )}
+          </button>
+        </form>
+
+        <p className="text-center text-lg text-slate-500 mt-7">
+          Already have an account?{" "}
+          <Link to="/login" className="font-bold hover:underline" style={{ color: tc }}>
+            Sign in
+          </Link>
         </p>
       </div>
+
+      <p className="mt-8 text-base text-slate-400">
+        © {new Date().getFullYear()} {branding.brandName}
+      </p>
     </div>
   );
 };
